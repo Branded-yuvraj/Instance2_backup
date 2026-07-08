@@ -29,7 +29,7 @@
     for (var i = 0; i < records.length; i++) {
         var rec = records[i];
 
-        // FIX: import_set_table is NOT a GlideRecord. 
+         
         // We create a map object and pass it straight into import_set_table.insert(map)
         var map = {
             u_task_number: rec.task_number,
@@ -73,7 +73,7 @@
         <jpath_root_node/>
         <last_run_database_field/>
         <last_run_datetime/>
-        <last_success_import_time>2026-07-07 11:16:15</last_success_import_time>
+        <last_success_import_time>2026-07-08 10:00:02</last_success_import_time>
         <ldap_target/>
         <ldapprobe_result_set_rows>200</ldapprobe_result_set_rows>
         <limit/>
@@ -111,14 +111,14 @@
         <sys_created_by>yuvraj</sys_created_by>
         <sys_created_on>2026-07-07 09:07:10</sys_created_on>
         <sys_id>8debb4bb83fd4350990ff065eeaad37e</sys_id>
-        <sys_mod_count>23</sys_mod_count>
+        <sys_mod_count>34</sys_mod_count>
         <sys_name>Instance1 Dynamic Import</sys_name>
         <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
         <sys_policy/>
         <sys_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</sys_scope>
         <sys_update_name>sys_data_source_8debb4bb83fd4350990ff065eeaad37e</sys_update_name>
         <sys_updated_by>yuvraj</sys_updated_by>
-        <sys_updated_on>2026-07-07 11:20:14</sys_updated_on>
+        <sys_updated_on>2026-07-08 10:00:05</sys_updated_on>
         <table_name/>
         <type>CUSTOM</type>
         <use_batch_import>false</use_batch_import>

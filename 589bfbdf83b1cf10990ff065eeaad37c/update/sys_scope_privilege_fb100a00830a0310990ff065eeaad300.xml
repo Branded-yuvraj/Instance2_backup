@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege">
+    <sys_scope_privilege action="INSERT_OR_UPDATE">
+        <operation>execute</operation>
+        <source_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</source_scope>
+        <status>allowed</status>
+        <sys_class_name>sys_scope_privilege</sys_class_name>
+        <sys_created_by>yuvraj</sys_created_by>
+        <sys_created_on>2026-07-08 08:37:38</sys_created_on>
+        <sys_id>fb100a00830a0310990ff065eeaad300</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ScriptableRESTMessageClient.setStringParameterNoEscape</sys_name>
+        <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</sys_scope>
+        <sys_update_name>sys_scope_privilege_fb100a00830a0310990ff065eeaad300</sys_update_name>
+        <sys_updated_by>yuvraj</sys_updated_by>
+        <sys_updated_on>2026-07-08 08:37:38</sys_updated_on>
+        <target_name>ScriptableRESTMessageClient.setStringParameterNoEscape</target_name>
+        <target_scope display_value="Global">global</target_scope>
+        <target_type>scriptable</target_type>
+    </sys_scope_privilege>
+</record_update>

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element db_object_id="5afc77d383f1cf10990ff065eeaad306" label="Staging Table" max_length="40" name="x_1709898_task_s_0_staging_table" type="collection">
-        <element label="State" max_length="40" name="state" type="string"/>
-        <element label="Task Type" max_length="40" name="task_type" type="string"/>
-        <element label="Task Number" max_length="40" name="task_number" type="string"/>
-        <element label="Short Description" max_length="200" name="short_description" type="string"/>
-    </element>
-</database>
