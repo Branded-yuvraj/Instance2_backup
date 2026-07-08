@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1709898_task_s_0.TaskSyncUtils</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>TaskSyncUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/* =========================================================================
+   Script Include: TaskSyncUtils
+   Client callable: false
+   ========================================================================= */
+
+var TaskSyncUtils = Class.create();
+TaskSyncUtils.prototype = {
+    initialize: function() {},
+
+    getConfig: function() {
+        var gr = new GlideRecord('x_1709898_task_s_0_integration_config'); // your Instance 2 config table
+        gr.query();
+        if (gr.next()) {
+            return {
+                instanceUrl: gr.getValue('instance_url'),
+                username: gr.getValue('username'),
+                password: gr.password.getDecryptedValue()
+            };
+        }
+        gs.error('TaskSyncUtils: no configuration record found');
+        return null;
+    },
+
+    fetchRecords: function(startDate) {
+        var config = this.getConfig();
+        if (!config) {
+            return [];
+        }
+
+        try {
+            var request = new sn_ws.RESTMessageV2('Instance1 Task Sync', 'Default GET');
+            request.setBasicAuth(config.username, config.password);
+            request.setEndpoint(config.instanceUrl + '/api/x_1890615_task_s_0/task_sync_api/recordss');
+            request.setQueryParameter('start_date', startDate); // handles URL-encoding automatically, e.g. the space in the date
+
+            var response = request.execute();
+            var httpStatus = response.getStatusCode();
+            var body = response.getBody();
+
+            gs.info('DEBUG: httpStatus=' + httpStatus + ' rawBody=' + body);
+
+            if (httpStatus != 200) {
+                gs.error('TaskSyncUtils: API call failed with status ' + httpStatus + ' - ' + body);
+                return [];
+            }
+
+    //         var parsed = JSON.parse(body);
+    //         gs.info('DEBUG: parsed.result type=' + typeof parsed.result + ' isArray=' + Array.isArray(parsed.result) + ' length=' + (parsed.result ? parsed.result.length : 'n/a'));
+    //         return parsed.result || parsed;
+
+    //     } catch (ex) {
+    //         gs.error('TaskSyncUtils: exception calling Instance 1 API - ' + ex.message);
+    //         return [];
+    //     }
+    // },
+				var parsed = JSON.parse(body);
+            
+            // FIX: Dig down past the nested "result.result" array structure
+            if (parsed.result && Array.isArray(parsed.result.result)) {
+                gs.info('DEBUG: Found nested result array. Length: ' + parsed.result.result.length);
+                return parsed.result.result;
+            } else if (parsed.result && Array.isArray(parsed.result)) {
+                gs.info('DEBUG: Found standard result array. Length: ' + parsed.result.length);
+                return parsed.result;
+            } else if (Array.isArray(parsed)) {
+                return parsed;
+            }
+
+            gs.warn('TaskSyncUtils: No valid array found in API response structure.');
+            return [];
+
+        } catch (ex) {
+            gs.error('TaskSyncUtils: exception calling Instance 1 API - ' + ex.message);
+            return [];
+        }
+    },
+
+    type: 'TaskSyncUtils'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>yuvraj</sys_created_by>
+        <sys_created_on>2026-07-07 09:10:09</sys_created_on>
+        <sys_id>d37d34bf83fd4350990ff065eeaad34f</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>TaskSyncUtils</sys_name>
+        <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</sys_scope>
+        <sys_update_name>sys_script_include_d37d34bf83fd4350990ff065eeaad34f</sys_update_name>
+        <sys_updated_by>yuvraj</sys_updated_by>
+        <sys_updated_on>2026-07-07 11:15:24</sys_updated_on>
+    </sys_script_include>
+</record_update>

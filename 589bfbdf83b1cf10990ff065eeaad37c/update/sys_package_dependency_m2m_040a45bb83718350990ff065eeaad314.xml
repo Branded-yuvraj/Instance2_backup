@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="System Import Sets" source="com.glide.system_import_set">2c9852f2150022104f3415f71eacd9ba</dependency>
+        <min_version>1.0.0</min_version>
+        <sys_created_by>yuvraj</sys_created_by>
+        <sys_created_on>2026-07-07 10:02:42</sys_created_on>
+        <sys_id>040a45bb83718350990ff065eeaad314</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
+        <sys_updated_by>yuvraj</sys_updated_by>
+        <sys_updated_on>2026-07-07 10:02:42</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

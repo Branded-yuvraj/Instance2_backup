@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="fffb3f1383f1cf10990ff065eeaad3ca" label="Integration Config" max_length="40" name="x_1709898_task_s_0_integration_config" type="collection">
+        <element label="Username" max_length="100" name="username" type="string"/>
+        <element display="true" label="Instance URL" max_length="400" name="instance_url" type="string"/>
+        <element label="Password" max_length="255" name="password" type="password2"/>
+    </element>
+</database>

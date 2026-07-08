@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="bbf905bb83718350990ff065eeaad3d7" extends="sys_import_set_row" label="staging_table_2" max_length="40" name="x_1709898_task_s_0_staging_table_2" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=task_number" label="task_number" max_length="40" name="u_task_number" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=task_type" label="task_type" max_length="40" name="u_task_type" type="string"/>
+        <element label="Task Type" max_length="40" name="task_type" type="string"/>
+        <element label="Task Number" max_length="40" name="task_number" type="string"/>
+        <element label="State" max_length="40" name="state" type="string"/>
+        <element label="Short Description" max_length="200" name="short_description" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=state" label="state" max_length="40" name="u_state" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=short_description" label="short_description" max_length="43" name="u_short_description" type="string"/>
+    </element>
+</database>

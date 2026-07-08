@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message">
+    <sys_rest_message action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <authentication_type>no_authentication</authentication_type>
+        <basic_auth_password/>
+        <basic_auth_profile/>
+        <basic_auth_user/>
+        <description/>
+        <name>Instance1 Task Sync</name>
+        <oauth2_profile/>
+        <protocol_name/>
+        <rest_endpoint>https://dev403923.service-now.com/api/x_1890615_task_s_0/task_sync_api/recordss</rest_endpoint>
+        <sys_class_name>sys_rest_message</sys_class_name>
+        <sys_created_by>yuvraj</sys_created_by>
+        <sys_created_on>2026-07-07 08:42:46</sys_created_on>
+        <sys_id>d8277cbf83bd4350990ff065eeaad3b9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Instance1 Task Sync</sys_name>
+        <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</sys_scope>
+        <sys_update_name>sys_rest_message_d8277cbf83bd4350990ff065eeaad3b9</sys_update_name>
+        <sys_updated_by>yuvraj</sys_updated_by>
+        <sys_updated_on>2026-07-07 08:42:46</sys_updated_on>
+        <use_basic_auth>false</use_basic_auth>
+        <use_mutual_auth>false</use_mutual_auth>
+    </sys_rest_message>
+</record_update>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[function validateAndSave() {
+    var url = document.getElementById('instance_url').value.trim();
+    var user = document.getElementById('username').value.trim();
+    var pass = document.getElementById('password').value.trim();
+
+    if (!url || !user || !pass) {
+        document.getElementById('validation_error').style.display = 'block';
+        return false;
+    }
+    document.getElementById('validation_error').style.display = 'none';
+
+    var configId = document.getElementsByName('sysparm_config_id')[0].value;
+
+    var ga = new GlideAjax('ConnectionConfigAjax');
+    ga.addParam('sysparm_name', 'save');
+    ga.addParam('sysparm_instance_url', url);
+    ga.addParam('sysparm_username', user);
+    ga.addParam('sysparm_password', pass);
+    ga.addParam('sysparm_config_id', configId);
+    ga.getXMLAnswer(function(answer) {
+        if (answer && answer.indexOf('SUCCESS') === 0) {
+            alert('Saved successfully!');
+            location.reload();
+        } else {
+            alert('Save failed - check System Logs for details.');
+        }
+    });
+
+    return false; // always block native submit — GlideAjax handles the save instead
+}]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_1709898_task_s_0_connection_settings.do</endpoint>
+        <html><![CDATA[<!-- UI Page: connection_settings -->
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide">
+
+  <g:evaluate var="jvar_config" object="true">
+    var gr = new GlideRecord('x_1709898_task_s_0_integration_config');
+    gr.query();
+    var result = { sys_id: '', instance_url: '', username: '' };
+    if (gr.next()) {
+      result.sys_id = gr.getUniqueValue();
+      result.instance_url = gr.getValue('instance_url');
+      result.username = gr.getValue('username');
+    }
+    result;
+  </g:evaluate>
+
+  <div style="max-width:500px; padding:20px;">
+    <h2>Instance 1 Connection Settings</h2>
+
+    <input type="hidden" name="sysparm_config_id" value="${jvar_config.sys_id}"/>
+
+    <label>Instance URL <span style="color:red;">*</span></label><br/>
+    <input type="text" name="instance_url" id="instance_url" size="60" value="${jvar_config.instance_url}"/><br/><br/>
+
+    <label>Username <span style="color:red;">*</span></label><br/>
+    <input type="text" name="username" id="username" size="40" value="${jvar_config.username}"/><br/><br/>
+
+    <label>Password <span style="color:red;">*</span></label><br/>
+    <input type="password" name="password" id="password" size="40"/><br/><br/>
+
+    <div id="validation_error" style="color:red; display:none;">
+      All fields marked with * are required.
+    </div><br/>
+
+    <input type="button" value="Save" onclick="validateAndSave();"/>
+  </div>
+</j:jelly>]]></html>
+        <name>connection_settings</name>
+        <processing_script><![CDATA[// UI Page Processing Script — saves submitted values into the Configuration table
+(function() {
+    var url = RP.getParameterValue('instance_url');
+    var user = RP.getParameterValue('username');
+    var pass = RP.getParameterValue('password');
+    var configId = RP.getParameterValue('sysparm_config_id');
+
+    gs.info('DEBUG: processing script fired. url=' + url + ' user=' + user + ' configId=' + configId);
+
+    var gr = new GlideRecord('x_1709898_task_s_0_integration_config');
+
+    if (configId && gr.get(configId)) {
+        gs.info('DEBUG: updating existing config record ' + configId);
+    } else {
+        gr.initialize();
+        gs.info('DEBUG: no configId provided, will attempt insert');
+    }
+
+    gr.setValue('instance_url', url);
+    gr.setValue('username', user);
+    if (pass) {
+        gr.setValue('password', pass);
+    }
+
+    var result;
+    if (configId) {
+        result = gr.update();
+    } else {
+        result = gr.insert();
+    }
+
+    gs.info('DEBUG: save result = ' + result);
+    if (!result) {
+        gs.error('DEBUG: insert/update FAILED - likely blocked by ACL, or a mandatory field on the table is not being set');
+    }
+})();]]></processing_script>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>yuvraj</sys_created_by>
+        <sys_created_on>2026-07-06 10:02:52</sys_created_on>
+        <sys_id>d54ff35b83f1cf10990ff065eeaad3c1</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>connection_settings</sys_name>
+        <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</sys_scope>
+        <sys_update_name>sys_ui_page_d54ff35b83f1cf10990ff065eeaad3c1</sys_update_name>
+        <sys_updated_by>yuvraj</sys_updated_by>
+        <sys_updated_on>2026-07-07 06:20:53</sys_updated_on>
+    </sys_ui_page>
+</record_update>

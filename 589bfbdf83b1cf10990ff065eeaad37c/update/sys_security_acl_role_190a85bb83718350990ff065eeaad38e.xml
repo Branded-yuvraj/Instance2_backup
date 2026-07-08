@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>yuvraj</sys_created_by>
+        <sys_created_on>2026-07-07 10:02:47</sys_created_on>
+        <sys_id>190a85bb83718350990ff065eeaad38e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1709898_task_s_0_staging_table_2.x_1709898_task_s_0.user</sys_name>
+        <sys_package display_value="Task Sync Consumer" source="x_1709898_task_s_0">589bfbdf83b1cf10990ff065eeaad37c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Task Sync Consumer">589bfbdf83b1cf10990ff065eeaad37c</sys_scope>
+        <sys_security_acl display_value="x_1709898_task_s_0_staging_table_2">dd0a45bb83718350990ff065eeaad3cb</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_190a85bb83718350990ff065eeaad38e</sys_update_name>
+        <sys_updated_by>yuvraj</sys_updated_by>
+        <sys_updated_on>2026-07-07 10:02:47</sys_updated_on>
+        <sys_user_role display_value="x_1709898_task_s_0.user" name="x_1709898_task_s_0.user">109bfbdf83b1cf10990ff065eeaad39b</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

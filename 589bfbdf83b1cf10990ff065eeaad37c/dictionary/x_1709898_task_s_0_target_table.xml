@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="86de331b83f1cf10990ff065eeaad3a6" label="Target Table" max_length="40" name="x_1709898_task_s_0_target_table" type="collection">
+        <element label="Short Description" max_length="200" name="short_description" type="string"/>
+        <element label="State" max_length="40" name="state" type="string"/>
+        <element display="true" label="Task Type" max_length="40" name="task_type" type="string"/>
+        <element label="Task Number" max_length="40" name="task_number" type="string"/>
+    </element>
+</database>
